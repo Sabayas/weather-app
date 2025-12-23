@@ -1,11 +1,25 @@
-import { Button } from "@/components/ui/button"
+import React from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import "./App.css";
+import Layout from "./Layout.tsx";
+import { ThemeProvider } from "./context/theme-provider.tsx";
+import Weatherdashboard from "./pages/Weatherdashboard.tsx";
+import Citypages from "./pages/Citypages.tsx";
 
-function App() {
+const App = () => {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center">
-      <Button>Click me</Button>
-    </div>
-  )
-}
+    <BrowserRouter>
+    <ThemeProvider defaultTheme="dark">
+      <Layout>
+        <Routes>
+          <Route path="/" element ={<Weatherdashboard></Weatherdashboard>}/>
+          <Route path="/" element ={<Citypages></Citypages>}/>
 
-export default App
+        </Routes>
+      </Layout>
+      </ThemeProvider>
+    </BrowserRouter>
+  );
+};
+
+export default App;
